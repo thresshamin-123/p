@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Suhaanu ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #e60073;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      margin: 10px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      background: #ff4d88;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .love-text {
+      font-size: 38px;
+      color: #ff1a75;
+      animation: pop 1s infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { bottom: -50px; opacity: 1; }
+      to { bottom: 110%; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1 -->
+  <div class="box" id="step1">
+    <h1>Suhaanu, are you busy? 🥺</h1>
+    <button onclick="goToStep2()">No 💗</button>
+    <button onclick="alert('Please say No 🥹')">Yes 😅</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="box hidden" id="step2">
+    <h1>Okay good… because my heart has been holding something in for a while 💭</h1>
+    <button onclick="goToStep3()">Click 💌</button>
+  </div>
+
+  <!-- STEP 3 -->
+ <div class="box hidden" id="step3">
+  <div class="love-text" style="font-size:22px; animation:none;">
+    “They say, trust the overthinker,<br><br>
+
+    because they play  thousand scenarios in their head…<br>
+    and still, every time, choose you.<br><br>
+
+    I know things have been a little misunderstood between us lately,<br>
+    but trust me — I can’t stop overthinking about you,<br>
+    and I can’t stop loving you either.<br><br>
+
+    U know ,I ache for your voice every single day.<br>
+    Please… come soon. ❤️”
+  </div>
+
+  <p style="margin-top:20px; font-size:20px; color:#ff4d88;">
+    LOVE YOU 💕
+  </p>
+</div>
+
+  <!-- MUSIC (hidden, plays ONLY after final click) -->
+  <iframe
+    id="music"
+    width="0"
+    height="0"
+    frameborder="0"
+    allow="autoplay"
+    class="hidden">
+  </iframe>
+
+  <script>
+    function goToStep2() {
+      step1.classList.add("hidden");
+      step2.classList.remove("hidden");
+    }
+
+    function goToStep3() {
+      step2.classList.add("hidden");
+      step3.classList.remove("hidden");
+      startHearts();
+      playMusic();   // 🎵 MUSIC STARTS HERE ONLY
+    }
+
+    function playMusic() {
+      const iframe = document.getElementById("music");
+      iframe.src =
+        "https://www.youtube.com/embed/8g1YfK2yHkw?autoplay=1&loop=1&playlist=8g1YfK2yHkw";
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
